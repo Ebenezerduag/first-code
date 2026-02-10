@@ -1,0 +1,37 @@
+public class GradeReportSystem {
+
+    
+    public static void executeGradeReport(double score) {
+        if (!validateScore(score)) {
+            System.out.println("Invalid Score");
+            return; 
+        }
+        char letterGrade = calculateLetterGrade(score);
+        displayPerformanceMessage(letterGrade);
+    }
+
+    public static boolean validateScore(double score) {
+        // Checks if the score is within a standard 0-100 range
+        return score >= 0 && score <= 100;
+    }
+
+    public static char calculateLetterGrade(double score) {
+        if (score >= 80) return 'A';
+        if (score >= 70) return 'B';
+        if (score >= 60) return 'C';
+        if (score >= 50) return 'D';
+        return 'F';
+    }
+
+    public static void displayPerformanceMessage(char grade) {
+        System.out.print("Grade: " + grade + " - ");
+        switch (grade) {
+            case 'A' -> System.out.println("Excellent work!");
+            case 'B' -> System.out.println("Good job!");
+            case 'C' -> System.out.println("Satisfactory.");
+            case 'D' -> System.out.println("Needs improvement.");
+            case 'F' -> System.out.println("Please see the instructor.");
+            default -> System.out.println("Unknown grade.");
+        }
+    }
+}

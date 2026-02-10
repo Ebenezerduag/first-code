@@ -1,0 +1,34 @@
+public class AverageCalculator {
+
+    public static void main(String[] args) {
+        // Testing Version 1: Two scores
+        System.out.println("Average of 2 scores: " + calculateClassAverage(85.0, 95.0));
+
+        // Testing Version 2: Three scores
+        System.out.println("Average of 3 scores: " + calculateClassAverage(70.0, 80.0, 90.0));
+
+        // Testing Version 3: Array of scores
+        double[] classScores = {88.5, 92.0, 79.5, 84.0, 91.0};
+        System.out.println("Average of Array: " + calculateClassAverage(classScores));
+    }
+
+     //Version 1: Calculates average of two scores.
+    public static double calculateClassAverage(double t1, double t2) {
+        return (s1 + s2) / 2.0;
+    }
+
+     //Version 2: Calculates average of three scores.
+    public static double calculateClassAverage(double s1, double s2, double s3) {
+        return (s1 + s2 + s3) / 3.0;
+    }
+
+     //Version 3: Calculates average of an array of scores.
+    public static double calculateClassAverage(double[] scores) {
+        if (scores.length == 0) return 0.0;
+
+        double sum = 0.0;
+        for (double score : scores) {
+            sum += score;
+        }
+        return sum / scores.length;
+    }
